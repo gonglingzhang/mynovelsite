@@ -42,6 +42,7 @@ https://onboarding.brevo.com/account/register
 
 
 爬虫自动抓取小说：（脚本目录：mynovelsite\novel_content\management\commands\）
+pythonanywhere网站可能无法抓取，可以把sqlite3下载到本地，抓取完毕后再传上去。
 绍宋：
 首次抓取执行命令：
 python manage.py import_shuqidao_shaosong --novel-id 7236 --author "榴弹怕水" 
