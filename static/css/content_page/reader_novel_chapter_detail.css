@@ -310,24 +310,17 @@ body.modal-open[style] {
     background-color: var(--border-color);
 }
 
-/* 目录模态框 */
-.dir-modal-dialog {
-    border-radius: 0px !important;
-    max-width: var(--read-container-max-width);
-    height: 100vh;
-    margin: 0 auto;
-    display: flex;
-}
-
 /* 覆盖 Bootstrap 模态框默认的定位样式 */
 .modal {
     background-color: transparent;
-    /* 设置背景为透明 */
-    overflow: hidden;
-    /* 防止内容溢出 */
     z-index: 1064;
-    /* 保持模态框的 z-index 低于.right-container右侧容器 */
+}
 
+/* 清理重复的滚动样式：仅保留 1 次声明，避免样式冲突 */
+#showNovelContentModal .dir-modal-body {
+    height: calc(100vh - 130px);
+    /* 减去 header 估算高度，给 body 明确滚动空间 */
+    overflow-y: auto !important;
 }
 
 /* 强制设置遮罩层背景为透明 */
@@ -411,6 +404,11 @@ body.modal-open[style] {
     color: var(--text-color);
 }
 
+/* 覆盖 Bootstrap modal-dialog-scrollable 的 overflow:hidden */
+#showNovelContentModal .modal-dialog-scrollable>.modal-content {
+    overflow: visible;
+}
+
 .dir-modal-header {
     background-color: var(--read-container-bg);
     color: var(--text-color);
@@ -442,10 +440,13 @@ body.modal-open[style] {
 .dir-modal-body {
     padding: 0 15px;
     margin: 0;
-    min-height: 0;
     /* 确保 flex 布局下能正确收缩 */
-    overflow: auto;
-    /* 内容超出时显示滚动条 */
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: calc(100vh - 70px);
+    /* 给 body 明确滚动上限，避免内容溢出 */
+    overflow-y: auto !important;
+    overflow-x: hidden;
 }
 
 /* WebKit 和 Blink 内核浏览器 */
@@ -475,24 +476,22 @@ body.modal-open[style] {
 .dir-chapter-list {
     display: block;
     overflow: hidden;
-    transition: all 0.3s ease-out;
-    /* 添加平滑过渡动画 */
-    max-height: 100vh;
+    /* 仅过渡必要属性，避免 transition: all 的性能开销 */
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+    /* 足够大的值确保章节列表完整展开，collapsed 时被覆盖为 0 */
+    max-height: 10000px;
 }
 
 .dir-chapter-list.collapsed {
     max-height: 0;
-    /* 收起时高度为 0 */
     opacity: 0;
-    /* 添加透明度过渡 */
 }
 
 .bookmark-chapter-list {
     display: block;
     overflow: hidden;
-    transition: all 0.3s ease-out;
-    /* 添加平滑过渡动画 */
-    max-height: 100vh;
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+    max-height: 10000px;
 }
 
 .bookmark-chapter-list.collapsed {

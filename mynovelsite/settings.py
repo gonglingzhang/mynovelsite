@@ -173,5 +173,5 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 4000 * 1024 * 1024
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-# DEBUG = True  # 本地测试使用True，生产环境请改为False，并在ALLOWED_HOSTS中添加域名或IP地址
-DEBUG = False  # 本地测试使用True，生产环境请改为False，并在ALLOWED_HOSTS中添加域名或IP地址
+DEBUG = True  # 本地测试使用True，生产环境请改为False，并在ALLOWED_HOSTS中添加域名或IP地址
+# DEBUG = False  # 本地测试使用True，生产环境请改为False，并在ALLOWED_HOSTS中添加域名或IP地址

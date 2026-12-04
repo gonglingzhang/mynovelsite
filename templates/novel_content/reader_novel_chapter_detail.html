@@ -72,7 +72,10 @@
             </div>
             <div class="chapter-container" data-chapter-id="{{ novel_chapter.id }}">
                 <!-- data-chapter-url="{% url 'novel_content:reverse_reader_novel_chapter_detail' novel_chapter.novel_basicinfo.id novel_chapter.novel_volume.id novel_chapter.id %}" -->
-                <div class="chapter-content">
+                <!-- <div class="chapter-content">
+                    {{novel_chapter_content.content|safe}}
+                </div> -->
+                <div class="chapter-content" style="white-space: pre-wrap;">
                     {{novel_chapter_content.content|safe}}
                 </div>
             </div>
