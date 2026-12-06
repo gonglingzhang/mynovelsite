@@ -103,7 +103,7 @@
             </div>
         </div>
 
-        {% for novel_volume in novel.novel_volume.all %}
+        {% for novel_volume in novel.novel_volume.all|dictsort:"volume_no" %}
         <div class="my-3">
             {% if novel_volume.volume_chapter.all.count > 0 %}
             <div class="row d-flex justify-content-center align-items-center my-2 fw-bold">

@@ -118,6 +118,7 @@ class NovelChapterModel(models.Model):
         verbose_name = '小说章节信息'
         verbose_name_plural = verbose_name
         unique_together = ('novel_basicinfo', 'novel_volume', 'chapter_name')
+        ordering = ['novel_volume', 'chapter_no']
 
 
 # 小说章节内容表

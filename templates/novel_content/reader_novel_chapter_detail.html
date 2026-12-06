@@ -186,7 +186,7 @@
                     </div>
                 </div>
                 <div class="dir-modal-body px-3" id="directoryContent">
-                    {% for volume in novel.novel_volume.all %}
+                    {% for volume in novel.novel_volume.all|dictsort:"volume_no" %}
                     <div class="volume-header px-4 my-3">
                         {{volume.volume_name}}
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="bi bi-caret-up-fill" viewBox="0 0 16 16">
@@ -195,7 +195,7 @@
                     </div>
                     <div class="dir-chapter-list px-2">
                         <div class="row d-flex align-items-center justify-content-between">
-                            {% for chapter in volume.volume_chapter.all %}
+                            {% for chapter in volume.volume_chapter.all|dictsort:"chapter_no" %}
                             <div class="col-lg-5">
                                 <a class="a-chapter-info" href="{% url 'novel_content:reverse_reader_novel_chapter_detail' novel.id chapter.novel_volume.id chapter.id %}" title="{{chapter.chapter_name}} {{chapter.chapter_intro}} 字数：{{chapter.chapter_word_count}} 更新时间：{{chapter.chapter_update_time}}" id="{% if chapter.id == novel_chapter.id %}current-chapter{% endif %}">
                                     {{chapter.chapter_name}} {{chapter.chapter_intro}}
@@ -209,7 +209,7 @@
                 <!-- 新增书签内容区域 -->
                 <div class="dir-modal-body px-3" id="bookmarkContent" style="display: none;">
                     {% if user_bookmarks %}
-                    {% for volume in novel.novel_volume.all %}
+                    {% for volume in novel.novel_volume.all|dictsort:"volume_no" %}
                     <div class="volume-header px-4 my-3">
                         {{volume.volume_name}}
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="bi bi-caret-up-fill" viewBox="0 0 16 16">
@@ -218,7 +218,7 @@
                     </div>
                     <div class="bookmark-chapter-list px-2">
                         <div class="row d-flex align-items-center justify-content-between">
-                            {% for chapter in volume.volume_chapter.all %}
+                            {% for chapter in volume.volume_chapter.all|dictsort:"chapter_no" %}
                             {% if chapter.id in bookmark_ids %}
                             <!-- 修改此行 -->
                             <div class="col-lg-5">

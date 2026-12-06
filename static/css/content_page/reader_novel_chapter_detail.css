@@ -316,12 +316,11 @@ body.modal-open[style] {
     z-index: 1064;
 }
 
-/* 清理重复的滚动样式：仅保留 1 次声明，避免样式冲突 */
+/* 清理重复的滚动样式：仅保留 1 次声明，避免样式冲突
 #showNovelContentModal .dir-modal-body {
     height: calc(100vh - 130px);
-    /* 减去 header 估算高度，给 body 明确滚动空间 */
     overflow-y: auto !important;
-}
+} */
 
 /* 强制设置遮罩层背景为透明 */
 .modal-backdrop {
@@ -395,18 +394,27 @@ body.modal-open[style] {
 }
 
 .modal-content {
-    max-height: 100vh;
-    min-height: 100vh;
     height: 100vh;
+    max-height: 100vh;
+    /* 不强制 height/min-height, 让 flex 子元素自动分配 */
     border-radius: 0px !important;
     display: flex;
+    flex-direction: column;
+    /* ← 新增：header 和 body 垂直排列 */
     background-color: var(--read-container-bg);
     color: var(--text-color);
 }
 
-/* 覆盖 Bootstrap modal-dialog-scrollable 的 overflow:hidden */
+/* 覆盖 Bootstrap modal-dialog-scrollable —— 禁止外层滚动, 只让 .dir-modal-body 负责 */
+#showNovelContentModal .modal-dialog-scrollable {
+    overflow: visible !important;
+    max-height: none !important;
+}
+
 #showNovelContentModal .modal-dialog-scrollable>.modal-content {
     overflow: visible;
+    height: 100vh;
+    max-height: 100vh;
 }
 
 .dir-modal-header {
@@ -479,7 +487,7 @@ body.modal-open[style] {
     /* 仅过渡必要属性，避免 transition: all 的性能开销 */
     transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
     /* 足够大的值确保章节列表完整展开，collapsed 时被覆盖为 0 */
-    max-height: 10000px;
+    max-height: 5000000px;
 }
 
 .dir-chapter-list.collapsed {
@@ -491,7 +499,7 @@ body.modal-open[style] {
     display: block;
     overflow: hidden;
     transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
-    max-height: 10000px;
+    max-height: 5000000px;
 }
 
 .bookmark-chapter-list.collapsed {
